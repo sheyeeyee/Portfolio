@@ -1,7 +1,7 @@
 (() => {
     const nav = document.querySelector('.baja-live-toc');
     const header = document.getElementById('header');
-    const links = [...nav.querySelectorAll('a')];
+    const links = [...nav.querySelectorAll('a:not(.toc-back-to-top)')];
     const sections = links.map(link => document.querySelector(link.hash));
     let scheduled = false;
 

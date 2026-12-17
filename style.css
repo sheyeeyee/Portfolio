@@ -45,10 +45,17 @@
 }
 
 #header > .breadcrumbs {
-  grid-column: 1 / -1;
+  grid-column: 2;
+  grid-row: 2;
+  margin: 8px 0 0;
+  padding: 0;
+  align-self: start;
 }
 
-#navBar > ul {
+#header:has(> .breadcrumbs) > #webHome { grid-row: 1 / 3; }
+#header:has(> .breadcrumbs) > #navBar { align-self: end; }
+
+#header #navBar > ul {
   align-items: center;
   gap: clamp(12px, 3vw, 40px);
   padding: 0;
@@ -589,8 +596,8 @@ figure {
 /* global */
 #headerName {
   display: block;
-  width: clamp(80px, 16vw, 200px);
-  max-width: 200px;
+  width: clamp(72px, 14vw, 175px);
+  max-width: 175px;
   min-width: 0;
   height: auto;
 }
@@ -668,7 +675,7 @@ figure {
 .breadcrumbs a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 .breadcrumbs [aria-current="page"] { font-weight: 600; }
 
-/* Fixed return navigation, with a fade matching the header. */
+/* Fixed return navigation for pages without a sidebar. */
 .back-to-top {
   --content-width: 1000px;
   position: fixed;
@@ -678,7 +685,7 @@ figure {
   z-index: 1000;
   box-sizing: border-box;
   padding: 24px max(calc(10% + 8px), calc((100% - var(--content-width)) / 2)) calc(12px + env(safe-area-inset-bottom, 0px));
-  background-image: linear-gradient(transparent, var(--grayGreen) 65%);
+  background: none;
   pointer-events: none;
   text-align: right;
   font-size: 14px;
@@ -699,9 +706,9 @@ body { padding-bottom: max(10%, 100px); }
 .baja-live-toc a:hover .baja-toc-label > span { background: linear-gradient(to top, var(--lightGreen) 50%, transparent 50%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .baja-live-toc a[aria-current] { color: var(--darkGreen); font-weight: 700; }
 .baja-live-toc a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.baja-live-toc .toc-back-to-top { margin-top: 20px; }
 @media (min-width: 1100px) {
   .baja-page .baja-main, .projects-page #main { margin-right: 110px; }
-  .baja-page .baja-back-to-top, .projects-page .back-to-top { padding-right: calc(10% + 118px); }
 }
 .projects-page h2[id] { scroll-margin-top: 230px; }
 @media (max-width: 1099px) {
@@ -754,10 +761,6 @@ body { padding-bottom: max(10%, 100px); }
 .baja-goals ul > p { margin: 16px 0 8px; font-weight: 600; }
 .baja-main a:focus-visible, .baja-main summary:focus-visible, .baja-back-to-top a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
 .baja-main .card:focus-within { box-shadow: 0 8px 16px 0 rgba(0,0,0,.2); }
-.baja-back-to-top { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; box-sizing: border-box; padding: 24px max(calc(10% + 8px), calc((100% - 1100px) / 2)) calc(12px + env(safe-area-inset-bottom, 0px)); background-image: linear-gradient(transparent, var(--grayGreen) 65%); pointer-events: none; text-align: right; font-size: 14px; font-weight: 500; }
-.baja-back-to-top a { display: inline-block; padding: 12px 0 12px 8px; pointer-events: auto; }
-.baja-page .baja-back-to-top { background: var(--grayGreen); }
-.baja-back-to-top::before { content: ""; position: absolute; bottom: 100%; left: 0; right: 0; height: 45px; background: linear-gradient(transparent, var(--grayGreen)); pointer-events: none; }
 .baja-main a:hover .halfHighlight, .baja-back-to-top a:hover { opacity: .75; }
 @media (max-width: 650px) {
   .baja-main { padding-top: 20px; }
