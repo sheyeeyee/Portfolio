@@ -7,7 +7,8 @@
 
     function update() {
         scheduled = false;
-        const readingLine = header.getBoundingClientRect().bottom + 30;
+        // Keep the sidebar steady while the header slides out of view.
+        const readingLine = header.offsetHeight + 30;
         let current = -1;
         sections.forEach((section, index) => {
             if (section.getBoundingClientRect().top <= readingLine) current = index;

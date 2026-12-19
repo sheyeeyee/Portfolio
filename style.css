@@ -40,6 +40,14 @@
   width: 100%;
 }
 
+#header.header-hidden {
+  transform: translateY(calc(-100% - 45px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #header { transition: transform 180ms ease-out; }
+}
+
 #navBar {
   align-items: center;
 }
