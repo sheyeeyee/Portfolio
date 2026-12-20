@@ -574,31 +574,84 @@ figure {
 
 
 /* slider */
-.hover-slideshow .slideshow {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
+/* Photo galleries */
+.slideshow, .mfg-images {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  aspect-ratio: 1;
   border-radius: var(--borderRad) var(--borderRad) 0 0;
 }
-
-.hover-slideshow .slideshow img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  max-height: fit-content;
-  object-fit:fill;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.slideshow > img, .mfg-images > a {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
 }
-
-.hover-slideshow .slideshow img.active {
+.slideshow > img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  object-fit: cover;
+}
+.photo-gallery { position: relative; }
+.photo-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: rgb(20 44 40 / 60%);
+  pointer-events: none;
+}
+.photo-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lightGrayGreen);
+  opacity: 0.5;
+}
+.photo-dots .is-current { opacity: 1; transform: scale(1.3); }
+.photo-previous { left: 10px; }
+.photo-next { right: 10px; }
+.photo-arrow {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lightGrayGreen);
+  color: var(--darkGreen);
+  box-shadow: 0 2px 8px #142c2840;
+  cursor: pointer;
+}
+.card:is(:hover, :has(:focus-visible)) .photo-arrow {
   opacity: 1;
+  pointer-events: auto;
+}
+.photo-arrow::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: translateX(-2px) rotate(45deg);
+}
+.photo-previous::before { transform: translateX(2px) rotate(225deg); }
+.photo-arrow:is(:hover, :focus-visible) {
+  background: var(--darkGreen);
+  color: var(--lightGrayGreen);
 }
 
 /* global */
@@ -794,6 +847,43 @@ body { padding-bottom: max(10%, 100px); }
 .baja-photo { overflow: hidden; min-width: 0; }
 .baja-main .baja-photo img { display: block; width: 100%; max-width: 100%; height: 300px; object-fit: cover; border-radius: 0; }
 .baja-photo figcaption { padding: 16px 20px; font-size: 13px; line-height: 1.6; }
+
+/* Manufacturing gallery */
+.baja-detail .mfg-main, .mfg-main #mfg { max-width: none; }
+.mfg-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 40px;
+  margin-top: 32px;
+  align-items: start;
+}
+.mfg-gallery > .art-column { width: 100%; min-width: 0; }
+.mfg-part { overflow: hidden; min-width: 0; }
+.mfg-images { aspect-ratio: auto; align-items: center; }
+.mfg-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 0;
+  object-fit: contain;
+}
+.mfg-images img.transparent-shadow {
+  box-sizing: border-box;
+  padding: 12%;
+}
+.mfg-part .container { padding: 18px 20px 20px; }
+.mfg-part .container h2 { margin: 0 0 8px; font-size: 20px; }
+.mfg-part .container p { margin: 0; font-size: 15px; line-height: 1.55; }
+.mfg-part summary { cursor: pointer; padding: 0 20px 20px; font-size: 14px; font-weight: 600; list-style: none; }
+.mfg-part .baja-document { margin: 0 0 12px; }
+@media (max-width: 800px) {
+  .mfg-gallery { grid-template-columns: 1fr; }
+  /* Interleave the three stacks to preserve row order on phones. */
+  .mfg-gallery > .art-column { display: contents; }
+  .mfg-part:nth-child(2) { order: 2; }
+  .mfg-part:nth-child(3) { order: 3; }
+}
 .baja-document { overflow: hidden; margin: 28px 0; }
 .baja-document-label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding: 17px 20px; font-size: 13px; font-weight: 500; }
 .baja-document iframe { display: block; box-sizing: border-box; width: 100%; max-width: none; height: 70vh; min-height: 450px; max-height: 800px; border: 0; border-top: 1px solid var(--lightOliveGreen); border-radius: 0; resize: none; }
