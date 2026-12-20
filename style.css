@@ -753,6 +753,44 @@ body { padding-bottom: max(10%, 100px); }
 .baja-main .headingAndPic img { object-fit: contain; margin-left: auto; width: 100px; max-width: 25%; height: auto; }
 .baja-main .headingAndPic .baja-spindle-heading-photo { width: 220px; max-width: 45%; }
 .baja-main .imgGrid, .baja-main .cardGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 24px 0; gap: 28px; }
+.baja-main .baja-intro { margin-bottom: 44px; }
+.baja-main .cardGrid.baja-design-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.baja-main .cardGrid > a { display: block; overflow: hidden; }
+.baja-main .cardGrid .cardImg { display: block; height: clamp(180px, 18vw, 250px); }
+.baja-design-grid .cardImg { box-sizing: border-box; object-fit: contain; padding: 16px; }
+.sr27-card {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  scroll-margin-top: var(--header-offset, 160px);
+}
+.sr27-card .cardImg {
+  box-sizing: border-box;
+  height: clamp(280px, 32vw, 390px);
+  max-height: none;
+  object-fit: contain;
+  padding: 18px;
+}
+.sr27-card .container { padding: 24px; }
+.sr27-card h3 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 8px; }
+@media (max-width: 650px) {
+  .sr27-card { grid-template-columns: 1fr; }
+  .sr27-card .cardImg { height: auto; }
+  .sr27-card .container { padding-top: 0; }
+}
+.baja-main .cardGrid .container { padding: 18px 20px 22px; }
+.baja-main .cardGrid h3 { font-size: 20px; margin: 0 0 8px; }
+.baja-main .cardGrid p { font-size: 15px; line-height: 1.5; margin: 0; }
+.baja-main .baja-section, .baja-main .cardGrid[id], .baja-main .cardGrid > a[id] { scroll-margin-top: var(--header-offset, 160px); }
+.baja-detail .baja-main { max-width: 1100px; margin-inline: auto; }
+.baja-detail .baja-project-card h1 { font-size: clamp(24px, 3vw, 32px); }
+.baja-return { display: flex; justify-content: space-between; gap: 16px; font-weight: 600; margin: 32px 0; }
+@media (max-width: 850px) {
+  .baja-main .cardGrid.baja-design-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .baja-main .cardGrid.baja-design-grid { grid-template-columns: 1fr; }
+}
 .baja-photo { overflow: hidden; min-width: 0; }
 .baja-main .baja-photo img { display: block; width: 100%; max-width: 100%; height: 300px; object-fit: cover; border-radius: 0; }
 .baja-photo figcaption { padding: 16px 20px; font-size: 13px; line-height: 1.6; }
